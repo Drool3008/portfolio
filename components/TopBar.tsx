@@ -63,7 +63,7 @@ export default function TopBar() {
         <a
           href="#hero"
           className="flex items-center gap-3 shrink-0"
-          aria-label={`${site.name} — home`}
+          aria-label={`${site.name}, home`}
         >
           <Monogram />
           <span className="text-[17px] md:text-[19px] font-bold tracking-[-0.025em] text-[var(--foreground)]">

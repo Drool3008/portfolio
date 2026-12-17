@@ -10,7 +10,7 @@ const facts = [
   {
     icon: GraduationCap,
     lead: "M.Tech, IIIT Hyderabad.",
-    rest: `${mtech.degree.replace("M.Tech in ", "")}, ${mtech.dates}.`,
+    rest: `${mtech.degree.replace("M.Tech in ", "")}, ${mtech.dates.replace("Since", "since")}.`,
   },
   {
     icon: School,
@@ -20,12 +20,12 @@ const facts = [
   {
     icon: MapPin,
     lead: `Based in ${site.location.split(",")[0]}.`,
-    rest: `Write to me at ${site.email}.`,
+    rest: `Reach me at ${site.email}.`,
   },
   {
     icon: Briefcase,
     lead: "Open to work.",
-    rest: "Product and software roles and internships.",
+    rest: "Product and software roles.",
   },
 ];
 
@@ -44,17 +44,13 @@ export default function About() {
 
         <Reveal delay={STAGGER} className="space-y-4 text-[17px] leading-[1.6] text-[var(--muted-foreground)] md:pt-2">
           <p>
-            I&apos;m a developer with an Instrumentation &amp; Control engineering
-            background, now doing an M.Tech in Product Design &amp; Management at
-            IIIT Hyderabad. I build full-stack web apps &mdash; mostly around Node,
-            React, and databases &mdash; and care about shipping things people
-            actually use.
+            I studied Instrumentation &amp; Control engineering, and I&apos;m now
+            doing an M.Tech in Product Design &amp; Management at IIIT Hyderabad.
           </p>
           <p>
-            Recently I&apos;ve worked product-side too, as a Technical Product Intern
-            and Product Analyst &mdash; running research and turning it into roadmap
-            decisions. I like sitting where engineering meets product: understanding
-            why we&apos;re building something, then building it.
+            I build web apps with Node and React, and I&apos;ve worked on the
+            product side at a VC fund and a university lab. I like knowing why
+            we&apos;re building something before I build it.
           </p>
         </Reveal>
       </div>

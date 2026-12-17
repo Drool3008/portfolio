@@ -14,41 +14,39 @@ export const experience: ExperienceItem[] = [
     period: "Mid 2026",
     role: "Technical Product Intern",
     company: "SucSEED Ventures",
-    dates: "May 2026 – July 2026",
+    dates: "May to July 2026",
     location: "Hyderabad, Telangana",
     description:
-      "One of two product leads on a purpose-built internal fund operations platform replacing SucSEED's legacy vendor system (TheCapitalNet).",
+      "Co-led product for a new internal platform to replace the fund's old software.",
     highlights: [
-      "Ran primary discovery with the fund's partners and module leads",
-      "Authored a research-backed, handoff-ready PRD suite for 3 modules (Deal Flow, Portfolio Management, Investor Relations) with PlantUML ER diagrams and task checklists mapping the six-stage deal pipeline",
-      "Ran a build-vs-buy benchmark of Affinity, Edda and Fundwave, documented FIRC/FEMA and LP-consent compliance workflows, and presented a blueprint for the build, which the fund partners approved",
+      "Talked to the partners and team leads to learn what they needed",
+      "Wrote the product specs for deal flow, portfolio tracking and investor relations",
+      "Compared Affinity, Edda and Fundwave, and got the build plan approved by the partners",
     ],
   },
   {
     period: "Early 2026",
     role: "Product Analyst",
-    company: "Product Lab @ IIIT Hyderabad",
-    dates: "Mar 2026 – Apr 2026",
+    company: "Product Lab, IIIT Hyderabad",
+    dates: "Mar to Apr 2026",
     location: "Hyderabad, Telangana",
-    description:
-      "Analyzed an internal engineering pipeline and found a new market for it — no architecture changes required.",
+    description: "Found a new market for an existing news analysis tool.",
     highlights: [
-      "Interviewed the core engineering team to surface assumptions, pain points, and unvalidated user needs, then synthesized them into actionable insights",
-      "Uncovered an untapped segment (FMCG, logistics, consumer-tech brands), opening a new use case around real-time regional news-sentiment monitoring",
-      "Mapped how the existing pipeline could power brand-perception monitoring, crisis detection, and location-specific PR intelligence with zero architectural changes",
+      "Interviewed the engineering team to understand the tool and its gaps",
+      "Showed how FMCG, logistics and consumer tech brands could use it to track what people say about them",
+      "The tool could do this without any changes",
     ],
   },
   {
     period: "2023",
     role: "Product Intern",
     company: "Siemens",
-    dates: "Jan 2023 – Mar 2023",
+    dates: "Jan to Mar 2023",
     location: "Pune, Maharashtra",
-    description:
-      "A hands-on physical-product program in systems engineering, control engineering and instrumentation design.",
+    description: "Learned how physical products are designed and built.",
     highlights: [
-      "Partnered with project managers to plan and track the product's engineering delivery: milestones, dependencies and requirements-to-spec traceability across control and instrumentation design",
-      "Mapped schedule risks so they surfaced early",
+      "Helped project managers plan milestones and track progress",
+      "Flagged schedule risks early",
     ],
   },
   {
@@ -57,12 +55,10 @@ export const experience: ExperienceItem[] = [
     company: "The Robotics Forum",
     dates: "Jan 2021",
     location: "Pune, Maharashtra",
-    description:
-      "Built and programmed a multifunctional robot, integrating software with hardware end to end.",
+    description: "Built and programmed a robot.",
     highlights: [
-      "Worked hands-on with microprocessors (8051, 8061): architectures and functionality",
-      "Implemented motor control, motion, and manipulation using MATLAB and C",
-      "Programmed a robot for dynamic movement and manipulation tasks, integrating software with hardware for seamless operation",
+      "Worked with 8051 and 8061 microcontrollers",
+      "Wrote motor control code in MATLAB and C",
     ],
   },
 ];

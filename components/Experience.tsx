@@ -21,9 +21,8 @@ export default function Experience() {
             worked.
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-[var(--muted-foreground)] max-w-xs">
-            Product work at a venture fund, a university product lab and
-            Siemens, with engineering before that. The full story is in my
-            resume.
+            Product roles at a VC fund, a university lab and Siemens. More in
+            my resume.
           </p>
           <div className="mt-7 flex flex-wrap gap-2">
             <a

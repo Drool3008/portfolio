@@ -2,9 +2,8 @@
 export const site = {
   name: "Dhawal Pawanarkar",
   role: "Developer & Product",
-  roleLong: "M.Tech Product Design & Management · IIIT Hyderabad",
   tagline:
-    "M.Tech Product Design & Management student at IIIT Hyderabad. I write full-stack code and think in products — I like figuring out what to build, then building it end to end.",
+    "I'm studying Product Design & Management at IIIT Hyderabad. I like figuring out what to build, and then building it.",
   location: "Hyderabad, India",
   email: "dhawalpawanarkar123@gmail.com",
   resume: "https://drive.google.com/file/d/1LJ_sGqAAz52QTygPAHOvFxSNWlFANIKT/view?usp=sharing",
@@ -19,12 +18,12 @@ export const education = [
   {
     school: "International Institute of Information Technology, Hyderabad",
     degree: "M.Tech in Product Design and Management",
-    dates: "July 2025 – Present",
+    dates: "Since July 2025",
     location: "Hyderabad, Telangana",
   },
   {
     school: "Vishwakarma Institute of Technology",
-    degree: "B.Tech in Instrumentation & Control — CGPA 8.41",
+    degree: "B.Tech in Instrumentation & Control, CGPA 8.41",
     dates: "June 2023",
     location: "Pune, Maharashtra",
   },

@@ -19,9 +19,9 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} — Developer & Product`,
+  title: `${site.name} | Developer & Product`,
   description:
-    "Dhawal Pawanarkar — full-stack developer and product-minded M.Tech (Product Design & Management) student at IIIT Hyderabad. I build software and shape products.",
+    "Dhawal Pawanarkar. M.Tech Product Design & Management student at IIIT Hyderabad. I figure out what to build, and then build it.",
   keywords: [
     "Software Engineer",
     "Full-Stack Developer",
@@ -32,9 +32,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: site.name }],
   openGraph: {
-    title: `${site.name} — Developer & Product`,
-    description:
-      "Full-stack developer and product-minded builder. Building real, usable products.",
+    title: `${site.name} | Developer & Product`,
+    description: "I figure out what to build, and then build it.",
     type: "website",
   },
 };

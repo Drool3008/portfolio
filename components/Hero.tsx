@@ -181,9 +181,6 @@ export default function Hero() {
                 <span className="btn-chip">PDF</span>
               </a>
             </div>
-            <p className="mt-3 pl-1 text-[12.5px] text-[var(--muted-foreground)]">
-              {site.roleLong}
-            </p>
           </Reveal>
         </div>
 

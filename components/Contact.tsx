@@ -32,7 +32,7 @@ export default function Contact() {
             <span className="serif-accent text-[1.12em] text-[var(--muted-foreground)]">together.</span>
           </h2>
           <p className="mt-4 text-[18px] md:text-[22px] text-[var(--muted-foreground)] tracking-[-0.01em]">
-            Open to software and product roles and internships.
+            Open to product and software roles.
           </p>
 
           <div className="mt-9 flex flex-wrap justify-center gap-3">
