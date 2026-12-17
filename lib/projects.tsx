@@ -1,7 +1,6 @@
 import React from "react";
 import {
   Users,
-  Database,
   HeartPulse,
   ShieldCheck,
   Baby,
@@ -322,42 +321,6 @@ export const projects: Project[] = [
         <section>
           <h2 className="text-2xl font-semibold mb-3">Stack</h2>
           <p className="text-[var(--muted-foreground)] leading-relaxed">Node.js, Express.js, Socket.io.</p>
-        </section>
-      </div>
-    ),
-  },
-  {
-    id: 7,
-    slug: "crud-rest-api",
-    icon: <Database className="h-5 w-5" />,
-    title: "CRUD REST API",
-    tags: ["Node.js", "Express.js", "MongoDB", "REST"],
-    blurb:
-      "A REST API for CREATE / READ / UPDATE / DELETE over a school database, built with Node, Express, and MongoDB.",
-    repo: "https://github.com/Drool3008/CRUD-REST-api",
-    role: "Solo project",
-    timeframe: "Backend",
-    content: (
-      <div className="space-y-8">
-        <section>
-          <h2 className="text-2xl font-semibold mb-3">Overview</h2>
-          <p className="text-[var(--muted-foreground)] leading-relaxed">
-            A REST API that fires the core CREATE, READ, UPDATE, and DELETE
-            operations using Node.js and Express, with JSON payloads and MongoDB
-            for storage.
-          </p>
-        </section>
-        <section>
-          <h2 className="text-2xl font-semibold mb-3">Design</h2>
-          <p className="text-[var(--muted-foreground)] leading-relaxed">
-            Modeled around running a school database online: student and record
-            data is stored in MongoDB and exposed through clean REST endpoints for
-            each CRUD operation.
-          </p>
-        </section>
-        <section>
-          <h2 className="text-2xl font-semibold mb-3">Stack</h2>
-          <p className="text-[var(--muted-foreground)] leading-relaxed">Node.js, Express.js, MongoDB, JSON.</p>
         </section>
       </div>
     ),
