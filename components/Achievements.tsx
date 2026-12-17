@@ -15,6 +15,7 @@ export default function Achievements() {
         {achievements.map((a, i) => (
           <Reveal
             as="li"
+            variant="tilt"
             key={a.title}
             delay={i * STAGGER}
             className={`panel list-none p-6 md:p-8 flex flex-col ${

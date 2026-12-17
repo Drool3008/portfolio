@@ -25,7 +25,7 @@ export default function Contact() {
   return (
     <>
       <section id="contact" className="max-w-6xl mx-auto px-4 md:px-10 pt-10 md:pt-16">
-        <Reveal className="panel px-6 py-16 md:py-24 text-center flex flex-col items-center">
+        <Reveal variant="tilt" className="panel px-6 py-16 md:py-24 text-center flex flex-col items-center">
           <Monogram size={72} />
           <h2 className="display-2 mt-8 text-[var(--foreground)]">
             Let&apos;s build something{" "}

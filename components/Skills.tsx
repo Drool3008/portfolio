@@ -67,7 +67,7 @@ const certs = [
 export default function Skills() {
   return (
     <section id="skills" className="max-w-6xl mx-auto px-4 md:px-10 py-20 md:py-28">
-      <Reveal className="panel p-6 sm:p-10 md:p-14">
+      <Reveal variant="tilt" className="panel p-6 sm:p-10 md:p-14">
         <h2 className="display-2 text-[var(--foreground)] max-w-3xl">
           My toolkit,{" "}
           <span className="text-[var(--muted-foreground)]">across code and product.</span>
