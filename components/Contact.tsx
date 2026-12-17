@@ -1,11 +1,18 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
 import { Linkedin, Github, Code2, Mail } from "lucide-react";
 import { site } from "@/lib/site";
+import { Reveal, STAGGER } from "@/lib/motion";
+import { Monogram } from "@/components/TopBar";
 
-const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
+const footerLinks = [
+  { label: "Work", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Achievements", href: "#achievements" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Resume", href: site.resume, external: true },
+];
 
 const socials = [
   { label: "Email", href: `mailto:${site.email}`, icon: Mail },
@@ -15,90 +22,79 @@ const socials = [
 ];
 
 export default function Contact() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-
   return (
-    <section id="contact" className="max-w-6xl mx-auto px-5 md:px-10 pt-20 pb-10">
-      <div className="section-divider mb-16" />
+    <>
+      <section id="contact" className="max-w-6xl mx-auto px-4 md:px-10 pt-10 md:pt-16">
+        <Reveal className="panel px-6 py-16 md:py-24 text-center flex flex-col items-center">
+          <Monogram size={72} />
+          <h2 className="display-2 mt-8 text-[var(--foreground)]">
+            Let&apos;s build something{" "}
+            <span className="serif-accent text-[1.12em] text-[var(--muted-foreground)]">together.</span>
+          </h2>
+          <p className="mt-4 text-[18px] md:text-[22px] text-[var(--muted-foreground)] tracking-[-0.01em]">
+            Open to software and product roles and internships.
+          </p>
 
-      <div ref={ref}>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, ease }}
-          className="text-sm md:text-base font-bold text-[var(--muted-foreground)] uppercase tracking-widest mb-4"
-        >
-          Contact
-        </motion.p>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.65, ease, delay: 0.1 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-[4rem] font-bold text-[var(--foreground)] mb-8 max-w-4xl tracking-tight leading-[1.1]"
-        >
-          Let&apos;s build something{" "}
-          <span
-            className="italic font-medium text-[var(--muted-foreground)]"
-            style={{ fontFamily: "var(--font-playfair)" }}
-          >
-            together.
-          </span>
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, ease, delay: 0.2 }}
-          className="text-base text-[var(--muted-foreground)] leading-relaxed mb-8 max-w-2xl"
-        >
-          I&apos;m open to software and product roles and internships. If you have a
-          team or a problem worth building for, I&apos;d love to talk.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, ease, delay: 0.3 }}
-          className="mb-12"
-        >
-          <a
-            href={`mailto:${site.email}`}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[var(--foreground)] text-[var(--background)] text-sm font-medium hover:scale-[1.03] hover:shadow-lg transition-all duration-200"
-          >
-            Get in touch
-            <Mail className="w-4 h-4" />
-          </a>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, ease, delay: 0.4 }}
-          className="flex flex-wrap items-center gap-5 mb-16"
-        >
-          {socials.map((s) => (
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <a href={`mailto:${site.email}`} className="btn btn-primary">
+              <Mail className="w-4 h-4" />
+              Get in touch
+            </a>
             <a
-              key={s.label}
-              href={s.href}
+              href={site.resume}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={s.label}
-              className="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+              className="btn btn-quiet"
             >
-              <s.icon className="w-4 h-4" />
-              <span>{s.label}</span>
+              Resume
+              <span className="btn-chip">PDF</span>
             </a>
-          ))}
-        </motion.div>
-      </div>
+          </div>
+          <p className="mt-4 text-[13px] text-[var(--muted-foreground)]">{site.email}</p>
+        </Reveal>
+      </section>
 
-      <div className="section-divider mb-6" />
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-8">
-        <p className="text-xs text-[var(--muted-foreground)]">© 2026 {site.name}.</p>
-        <p className="text-xs text-[var(--muted-foreground)]">{site.location}</p>
-      </div>
-    </section>
+      <footer className="relative max-w-6xl mx-auto px-4 md:px-10 pt-16 overflow-hidden">
+        <Reveal delay={STAGGER}>
+          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-2">
+            {footerLinks.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                className="pill"
+                {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <div className="mt-5 flex justify-center gap-2">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="pill !p-0 w-9 h-9 justify-center"
+              >
+                <s.icon className="w-4 h-4" />
+              </a>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-[12.5px] text-[var(--muted-foreground)]">
+            © 2026 {site.name} · {site.location}
+          </p>
+        </Reveal>
+
+        {/* Faded wordmark */}
+        <p
+          aria-hidden
+          className="mt-8 -mb-[0.22em] text-center font-bold leading-none tracking-[-0.06em] select-none text-[var(--foreground)] opacity-[0.07] text-[clamp(88px,22vw,300px)] [mask-image:linear-gradient(to_bottom,black_30%,transparent_95%)]"
+        >
+          Dhawal
+        </p>
+      </footer>
+    </>
   );
 }

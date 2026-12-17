@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import { Montserrat, Playfair_Display } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const montserrat = Montserrat({
+// System font first (SF on Apple devices); Inter is the fallback elsewhere.
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  weight: "400",
+  style: ["italic"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -42,8 +45,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${playfair.variable}`}>
-      <body className={`antialiased font-sans ${montserrat.className}`}>{children}</body>
+    <html lang="en" className={`${inter.variable} ${instrument.variable}`}>
+      <body className="antialiased font-sans">{children}</body>
     </html>
   );
 }

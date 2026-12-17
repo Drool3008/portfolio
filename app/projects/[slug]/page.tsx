@@ -38,7 +38,7 @@ export default async function ProjectPage({
       <div className="absolute top-4 left-4 md:top-10 md:left-10 z-20">
         <Link
           href="/#projects"
-          className="group flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)]/50 backdrop-blur-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all shadow-sm"
+          className="group btn btn-quiet btn-sm backdrop-blur-md"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           Back
@@ -46,13 +46,15 @@ export default async function ProjectPage({
       </div>
 
       {/* Header */}
-      <div className="relative overflow-hidden border-b border-[var(--border)]">
-        <div className="absolute inset-0 bg-gradient-to-br from-[var(--muted)] via-[var(--background)] to-[var(--card)]" />
-        <div className="relative z-10 max-w-5xl mx-auto w-full px-5 md:px-10 pt-28 pb-14 md:pt-36 md:pb-20">
-          <div className="w-fit rounded-xl border border-[var(--border)] bg-[var(--card)] p-2.5 text-[var(--foreground)] shadow-sm mb-6">
+      <div className="relative">
+        <div className="relative z-10 max-w-5xl mx-auto w-full px-4 md:px-10 pt-28 pb-10 md:pt-36 md:pb-14">
+          <div
+            className="w-fit rounded-2xl p-3 text-white mb-7 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)]"
+            style={{ background: project.tint }}
+          >
             {project.icon}
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--foreground)] mb-4 leading-[1.1]">
+          <h1 className="display-2 text-[var(--foreground)] mb-5">
             {project.title}
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
@@ -62,7 +64,7 @@ export default async function ProjectPage({
             {project.tags.map((t) => (
               <span
                 key={t}
-                className="text-[11px] font-medium text-[var(--muted-foreground)] border border-[var(--border)] rounded-full px-2.5 py-1"
+                className="pill !text-[12px] !py-1 !px-2.5"
               >
                 {t}
               </span>
@@ -72,7 +74,8 @@ export default async function ProjectPage({
       </div>
 
       {/* Content */}
-      <main className="max-w-5xl mx-auto px-5 md:px-10 py-12 md:py-20">
+      <main className="max-w-5xl mx-auto px-4 md:px-10 pb-12 md:pb-20">
+        <div className="panel p-6 sm:p-10 md:p-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-20">
           {/* Sidebar */}
           <div className="md:col-span-4 space-y-8 h-fit md:sticky md:top-10">
@@ -85,7 +88,7 @@ export default async function ProjectPage({
                   href={project.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--foreground)] hover:opacity-70 transition-opacity"
+                  className="btn btn-primary btn-sm w-fit"
                 >
                   <Github className="w-4 h-4" /> View code
                 </a>
@@ -95,7 +98,7 @@ export default async function ProjectPage({
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--foreground)] hover:opacity-70 transition-opacity"
+                  className="btn btn-quiet btn-sm w-fit"
                 >
                   <ExternalLink className="w-4 h-4" /> Live demo
                 </a>
@@ -106,17 +109,18 @@ export default async function ProjectPage({
           {/* Story */}
           <div className="md:col-span-8 text-[var(--foreground)]">{project.content}</div>
         </div>
+        </div>
       </main>
 
       {/* Footer CTA */}
-      <footer className="border-t border-[var(--border)] mt-10 md:mt-20">
+      <footer>
         <div className="max-w-3xl mx-auto px-5 md:px-10 py-16 md:py-24 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-5 text-[var(--foreground)]">
+          <h2 className="display-2 mb-7 text-[var(--foreground)]">
             Want to see more?
           </h2>
           <Link
             href="/#contact"
-            className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold rounded-full text-[var(--background)] bg-[var(--foreground)] hover:scale-[1.02] transition-all"
+            className="btn btn-primary"
           >
             Get in touch
           </Link>

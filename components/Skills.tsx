@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { useInView } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/lib/motion";
 
 const groups = [
   {
@@ -65,42 +65,23 @@ const certs = [
 ];
 
 export default function Skills() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-
   return (
-    <div id="skills" className="w-full bg-black">
-      <section className="max-w-6xl mx-auto px-5 md:px-10 py-20">
-        <div className="max-w-3xl mb-14 space-y-4">
-          <p className="text-sm md:text-base font-bold text-neutral-500 uppercase tracking-widest">
-            Skills
-          </p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold text-white tracking-tight leading-[1.1]">
-            My toolkit, across code and product.
-          </h2>
-        </div>
+    <section id="skills" className="max-w-6xl mx-auto px-4 md:px-10 py-20 md:py-28">
+      <Reveal className="panel p-6 sm:p-10 md:p-14">
+        <h2 className="display-2 text-[var(--foreground)] max-w-3xl">
+          My toolkit,{" "}
+          <span className="text-[var(--muted-foreground)]">across code and product.</span>
+        </h2>
 
-        <div
-          ref={ref}
-          style={{
-            opacity: inView ? 1 : 0,
-            transform: inView ? "translateY(0)" : "translateY(24px)",
-            transition:
-              "opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1)",
-          }}
-          className="space-y-10"
-        >
+        <div className="mt-10 md:mt-14 divide-y divide-[var(--border)] border-t border-[var(--border)]">
           {groups.map((g) => (
-            <div key={g.label} className="border-t border-neutral-800 pt-6">
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-4">
+            <div key={g.label} className="grid md:grid-cols-[220px_1fr] gap-3 md:gap-8 py-6">
+              <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--foreground)] pt-1">
                 {g.label}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {g.items.map((it) => (
-                  <span
-                    key={it}
-                    className="text-sm text-neutral-300 border border-neutral-800 rounded-full px-3 py-1.5 hover:border-neutral-600 hover:text-white transition-colors"
-                  >
+                  <span key={it} className="pill">
                     {it}
                   </span>
                 ))}
@@ -108,8 +89,8 @@ export default function Skills() {
             </div>
           ))}
 
-          <div className="border-t border-neutral-800 pt-6">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-4">
+          <div className="grid md:grid-cols-[220px_1fr] gap-3 md:gap-8 py-6">
+            <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--foreground)] pt-1">
               Certificates
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -119,15 +100,16 @@ export default function Skills() {
                   href={c.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-neutral-300 border border-neutral-800 rounded-full px-3 py-1.5 hover:border-neutral-600 hover:text-white transition-colors"
+                  className="pill"
                 >
                   {c.label}
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--muted-foreground)]" />
                 </a>
               ))}
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </Reveal>
+    </section>
   );
 }

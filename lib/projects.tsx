@@ -19,6 +19,8 @@ export type Project = {
   demo?: string;
   role?: string;
   timeframe?: string;
+  stat: { value: string; label: string }; // headline number on the highlight card
+  tint: string; // CSS background for the highlight card's visual panel
   content: React.ReactNode; // detail-page body
 };
 
@@ -38,6 +40,8 @@ export const projects: Project[] = [
     repo: "https://github.com/Drool3008/super-duper-engine",
     role: "Product & build",
     timeframe: "Agentic AI · 2026",
+    stat: { value: "Top 2.5%", label: "of 6,500+ teams at The Ken Case Competition" },
+    tint: "linear-gradient(135deg, #ff9a56 0%, #ff5f8f 55%, #9a6bff 100%)",
     content: (
       <div className="space-y-8">
         <section>
@@ -98,6 +102,8 @@ export const projects: Project[] = [
     repo: "https://github.com/abhinavborah/k8s-RemValGate",
     role: "Group project",
     timeframe: "LLM agents · 2026",
+    stat: { value: "2 → 6", label: "of 16 faults fixed once retrieval was added" },
+    tint: "linear-gradient(135deg, #1c2540 0%, #2f4170 60%, #5d8fd0 100%)",
     content: (
       <div className="space-y-8">
         <section>
@@ -158,6 +164,8 @@ export const projects: Project[] = [
     demo: "https://uiudpmain.vercel.app",
     role: "UX research & design",
     timeframe: "UI/UX · 2026",
+    stat: { value: "92%", label: "task success in usability tests with mothers" },
+    tint: "linear-gradient(135deg, #f7799a 0%, #e9577e 50%, #f08a5d 100%)",
     content: (
       <div className="space-y-8">
         <section>
@@ -203,6 +211,8 @@ export const projects: Project[] = [
     demo: "https://congestioncommander.up.railway.app/",
     role: "Team project",
     timeframe: "Geospatial ML · 2026",
+    stat: { value: "802", label: "enforcement zones, ranked by congestion impact" },
+    tint: "linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c7a7b 100%)",
     content: (
       <div className="space-y-8">
         <section>
@@ -256,6 +266,8 @@ export const projects: Project[] = [
     repo: "https://github.com/Drool3008/issue-graph",
     role: "Solo project",
     timeframe: "Dev tool · 2026",
+    stat: { value: "~2 min", label: "to sync every open issue in a repo the size of cli/cli" },
+    tint: "linear-gradient(135deg, #9a6bff 0%, #6e8cf0 55%, #6ea3e0 100%)",
     content: (
       <div className="space-y-8">
         <section>
@@ -300,6 +312,8 @@ export const projects: Project[] = [
     repo: GH,
     role: "Solo project",
     timeframe: "Realtime web",
+    stat: { value: "Live", label: "multi-user editing, synced over Socket.io" },
+    tint: "linear-gradient(135deg, #2b2b30 0%, #45454d 60%, #6b6b75 100%)",
     content: (
       <div className="space-y-8">
         <section>
