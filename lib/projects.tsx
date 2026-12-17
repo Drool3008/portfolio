@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   Baby,
   MapPinned,
+  Network,
 } from "lucide-react";
 
 export type Project = {
@@ -36,7 +37,7 @@ export const projects: Project[] = [
     tags: ["Agentic AI", "Guardrails", "Customer Discovery", "TypeScript"],
     blurb:
       "An AI agent that runs a family's medicines, appointments and records as one workflow — top 2.5% of 6,500+ teams at The Ken Case Competition.",
-    repo: "https://github.com/Drool3008/symphony_bolna",
+    repo: "https://github.com/Drool3008/super-duper-engine",
     role: "Product & build",
     timeframe: "Agentic AI · 2026",
     content: (
@@ -74,10 +75,15 @@ export const projects: Project[] = [
         <section>
           <h2 className="text-2xl font-semibold mb-3">Build</h2>
           <p className="text-[var(--muted-foreground)] leading-relaxed">
-            A working Wizard-of-Oz simulator (live agent, tool calls and phone
-            simulators for each family member) was used for the competition
-            demo. The repository is a backend-first TypeScript rebuild that
-            ports its rules and agent loop into a client-agnostic server.
+            The competition demo ran on a Wizard-of-Oz console: one page with
+            the curtain (teammates feeding real inputs and partner responses),
+            the agent (a real model, its stages, tool calls and decisions) and
+            phone simulators for the patient, the person in charge, the family
+            group and the doctor, kept in step over server-sent events. Key
+            rules are enforced in code, not just the prompt: a tool call with
+            no logged decision never executes, and who receives a receipt or a
+            care quote is fixed on the server, so the model can&apos;t send it
+            to the wrong person. Built with React, TypeScript and Node.
           </p>
         </section>
       </div>
@@ -88,11 +94,12 @@ export const projects: Project[] = [
     slug: "validity-gate",
     icon: <ShieldCheck className="h-5 w-5" />,
     title: "Validity Gate for Autonomous Agent Actions",
-    tags: ["Agent Governance", "Evaluation Design", "Kubernetes", "LoRA"],
+    tags: ["Agent Governance", "Evaluation Design", "Kubernetes", "LoRA", "Python"],
     blurb:
-      "A pre-execution gate that scores an LLM agent's candidate kubectl fixes before they reach a live cluster — remediation treated as an authorization problem.",
-    role: "Research project",
-    timeframe: "In progress",
+      "An LLM agent that fixes injected Kubernetes faults, and a pre-registered evaluation of what each of its capabilities is actually worth.",
+    repo: "https://github.com/abhinavborah/k8s-RemValGate",
+    role: "Group project",
+    timeframe: "LLM agents · 2026",
     content: (
       <div className="space-y-8">
         <section>
@@ -100,24 +107,42 @@ export const projects: Project[] = [
           <p className="text-[var(--muted-foreground)] leading-relaxed">
             Autonomous agents that fix production systems need a check between
             &quot;the model proposed a command&quot; and &quot;the command ran&quot;.
-            This project builds that check: a gate, built on a LoRA-fine-tuned
-            Qwen3.5-4B, that scores each candidate kubectl fix before it hits a
-            live cluster.
+            A small planner (Qwen3.5-4B) reads the cluster with read-only tools,
+            retrieves past fixes, gives a diagnosis and proposes one kubectl
+            command. A deterministic allow-list admits or refuses it; the
+            harness snapshots the touched objects, applies the fix, checks for
+            harm and restores on failure.
           </p>
         </section>
         <section>
-          <h2 className="text-2xl font-semibold mb-3">Success measured by risk</h2>
+          <h2 className="text-2xl font-semibold mb-3">Evaluation design</h2>
           <ul className="list-disc list-inside text-[var(--muted-foreground)] leading-relaxed space-y-2">
-            <li>Harmful action rate and Brier score alongside AUROC, not accuracy alone.</li>
-            <li>McNemar tests against two baselines: a prompted LLM judge and a non-LM classifier.</li>
+            <li>Benchmark: AIOpsLab fault injection on the Social Network and Hotel Reservation microservices, each fix run on a live cluster that is reset before the next.</li>
+            <li>Pass/fail gates and comparison rules were fixed before any run, and a held-out confirmation slice was opened exactly once.</li>
+            <li>Comparisons use McNemar tests against baselines including a prompted LLM judge and a fault-type rule.</li>
           </ul>
         </section>
         <section>
-          <h2 className="text-2xl font-semibold mb-3">Evaluation benchmark</h2>
+          <h2 className="text-2xl font-semibold mb-3">What the data said</h2>
           <p className="text-[var(--muted-foreground)] leading-relaxed">
-            An AIOpsLab fault-injection harness on the Social Network and Hotel
-            Reservation microservices. Each fix runs on a live cluster, which is
-            reset before the next one.
+            The plan was to train a validity gate that scores several candidate
+            fixes and applies the best one only above a threshold. The headroom
+            check that had to pass first failed twice, so the gate was not
+            trained. A LoRA-fine-tuned planner was then tested against the
+            untuned one and that claim was falsified (5 vs 7 of 16 problems).
+            The proposed final system is the untuned planner with dense
+            retrieval and a cross-encoder reranker; retrieval alone took
+            recovery from 2 to 6 of 16 problems on both seeds.
+          </p>
+          <p className="text-[var(--muted-foreground)] leading-relaxed mt-3">
+            <a
+              href="https://youtu.be/mU9gRGTLko4"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-[var(--foreground)]"
+            >
+              Watch the 85-second project video
+            </a>
           </p>
         </section>
       </div>
@@ -173,9 +198,11 @@ export const projects: Project[] = [
     slug: "congestion-commander",
     icon: <MapPinned className="h-5 w-5" />,
     title: "Congestion Commander",
-    tags: ["Decision Support", "Geospatial ML", "RAG"],
+    tags: ["Decision Support", "Geospatial ML", "RAG", "FastAPI", "Next.js"],
     blurb:
       "Turns parking-violation records into 802 ranked enforcement zones so traffic police can patrol the hotspots that cause the most congestion.",
+    repo: "https://github.com/abhinavborah/CongestionCommander",
+    demo: "https://congestioncommander.up.railway.app/",
     role: "Team project",
     timeframe: "Geospatial ML · 2026",
     content: (
@@ -194,8 +221,18 @@ export const projects: Project[] = [
           <h2 className="text-2xl font-semibold mb-3">Two ways in</h2>
           <ul className="list-disc list-inside text-[var(--muted-foreground)] leading-relaxed space-y-2">
             <li>An interactive map of ranked zones, with violation forecasts shown as a range rather than a single number.</li>
-            <li>A grounded RAG assistant that answers plain-English questions about the zones, cites its sources and declines questions the data can&apos;t support.</li>
+            <li>A grounded RAG assistant that answers plain-English questions about the zones, cites its sources and declines questions the data can&apos;t support. It runs on a cloud model or fully offline on a local one.</li>
           </ul>
+        </section>
+        <section>
+          <h2 className="text-2xl font-semibold mb-3">From ranking to patrol</h2>
+          <p className="text-[var(--muted-foreground)] leading-relaxed">
+            A commander view ranks zones by enforcement priority with a what-if
+            simulator, and a patrol view turns the ranking into a
+            shift-budgeted route, solved as an orienteering problem over the
+            road network. The API is the integration surface: hotspot and score
+            layers export as GeoJSON or CSV for other enforcement systems.
+          </p>
         </section>
         <section>
           <h2 className="text-2xl font-semibold mb-3">How the score works</h2>
@@ -212,6 +249,50 @@ export const projects: Project[] = [
   },
   {
     id: 5,
+    slug: "issue-graph",
+    icon: <Network className="h-5 w-5" />,
+    title: "issue-graph",
+    tags: ["Claude Code Plugin", "GitHub GraphQL", "Python", "Cytoscape.js"],
+    blurb:
+      "A Claude Code plugin that maps which GitHub issues block which, shows what changed since the last sync, and recommends which issue to pick next.",
+    repo: "https://github.com/Drool3008/issue-graph",
+    role: "Solo project",
+    timeframe: "Dev tool · 2026",
+    content: (
+      <div className="space-y-8">
+        <section>
+          <h2 className="text-2xl font-semibold mb-3">Overview</h2>
+          <p className="text-[var(--muted-foreground)] leading-relaxed">
+            Run <code>/issue-graph:map owner/repo</code> in Claude Code and it
+            reads the repo&apos;s issues and opens an interactive view of the
+            dependencies between them. It only reads from GitHub: the bundled
+            script sends GraphQL queries through <code>gh</code> and refuses to
+            send anything else.
+          </p>
+        </section>
+        <section>
+          <h2 className="text-2xl font-semibold mb-3">What you get</h2>
+          <ul className="list-disc list-inside text-[var(--muted-foreground)] leading-relaxed space-y-2">
+            <li>Graph view: every open issue as a node; click one to highlight what it blocks and what blocks it.</li>
+            <li>Schedule view: columns by dependency depth — Ready now, Next, Wave 3 — plus a column for issues caught in a cycle.</li>
+            <li>An issue panel with assignees, reviewers from linked PRs, labels, blockers and how many issues closing it would free.</li>
+            <li>Each sync diffs against the last snapshot, charts created vs closed over 12 weeks, and ends with Claude&apos;s summary and up to five recommended picks.</li>
+            <li>Suggested dependencies: phrases like &quot;blocked by #12&quot; are offered to Claude, which keeps only clear ones and never writes them back to GitHub.</li>
+          </ul>
+        </section>
+        <section>
+          <h2 className="text-2xl font-semibold mb-3">Stack</h2>
+          <p className="text-[var(--muted-foreground)] leading-relaxed">
+            Python (standard library only), GitHub CLI and GraphQL, Cytoscape.js
+            for the graph, packaged as a Claude Code plugin. Large repos such as
+            cli/cli sync in about two minutes.
+          </p>
+        </section>
+      </div>
+    ),
+  },
+  {
+    id: 6,
     slug: "netflix-recommendation",
     icon: <Clapperboard className="h-5 w-5" />,
     title: "Netflix Movie Recommendation",
@@ -248,7 +329,7 @@ export const projects: Project[] = [
     ),
   },
   {
-    id: 6,
+    id: 7,
     slug: "collaborative-code-editor",
     icon: <Users className="h-5 w-5" />,
     title: "Collaborative Code Editor",
@@ -284,7 +365,7 @@ export const projects: Project[] = [
     ),
   },
   {
-    id: 7,
+    id: 8,
     slug: "crud-rest-api",
     icon: <Database className="h-5 w-5" />,
     title: "CRUD REST API",
