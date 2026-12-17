@@ -1,6 +1,5 @@
 import React from "react";
 import {
-  Clapperboard,
   Users,
   Database,
   HeartPulse,
@@ -24,8 +23,8 @@ export type Project = {
   content: React.ReactNode; // detail-page body
 };
 
-// ponytail: Netflix and Collaborative Editor repo links point at the GitHub
-// profile as placeholders. Replace with the exact repository URL when you have them.
+// ponytail: the Collaborative Editor repo link points at the GitHub
+// profile as a placeholder. Replace with the exact repository URL when you have it.
 const GH = "https://github.com/Drool3008";
 
 export const projects: Project[] = [
@@ -293,43 +292,6 @@ export const projects: Project[] = [
   },
   {
     id: 6,
-    slug: "netflix-recommendation",
-    icon: <Clapperboard className="h-5 w-5" />,
-    title: "Netflix Movie Recommendation",
-    tags: ["R", "R Studio", "MySQL"],
-    blurb:
-      "Ranks shows by popularity from a dataset and recommends movies to a user based on their likes and ratings.",
-    repo: GH,
-    role: "Solo project",
-    timeframe: "Data + R",
-    content: (
-      <div className="space-y-8">
-        <section>
-          <h2 className="text-2xl font-semibold mb-3">Overview</h2>
-          <p className="text-[var(--muted-foreground)] leading-relaxed">
-            A recommendation project built in R Studio over a Netflix dataset. It
-            compiles the data, ranks titles by how widely they are watched, and
-            returns a recommended movie for a user based on their likes and
-            ratings.
-          </p>
-        </section>
-        <section>
-          <h2 className="text-2xl font-semibold mb-3">What it does</h2>
-          <ul className="list-disc list-inside text-[var(--muted-foreground)] leading-relaxed space-y-2">
-            <li>Compiles a dataset in R Studio and ranks shows by most-watched.</li>
-            <li>Surfaces most-watched statistics for quick exploration.</li>
-            <li>Takes user input and returns a movie recommendation driven by likes and ratings.</li>
-          </ul>
-        </section>
-        <section>
-          <h2 className="text-2xl font-semibold mb-3">Stack</h2>
-          <p className="text-[var(--muted-foreground)] leading-relaxed">R, R Studio, MySQL.</p>
-        </section>
-      </div>
-    ),
-  },
-  {
-    id: 7,
     slug: "collaborative-code-editor",
     icon: <Users className="h-5 w-5" />,
     title: "Collaborative Code Editor",
@@ -365,7 +327,7 @@ export const projects: Project[] = [
     ),
   },
   {
-    id: 8,
+    id: 7,
     slug: "crud-rest-api",
     icon: <Database className="h-5 w-5" />,
     title: "CRUD REST API",
