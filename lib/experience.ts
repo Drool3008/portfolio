@@ -11,17 +11,17 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
-    period: "2026 – Now",
+    period: "Mid 2026",
     role: "Technical Product Intern",
     company: "SucSEED Ventures",
-    dates: "May 2026 – Present",
+    dates: "May 2026 – July 2026",
     location: "Hyderabad, Telangana",
     description:
-      "Driving product strategy and discovery across early-stage ventures — turning user and stakeholder research into roadmap decisions.",
+      "One of two product leads on a purpose-built internal fund operations platform replacing SucSEED's legacy vendor system (TheCapitalNet).",
     highlights: [
-      "Led product strategy and discovery: user research and stakeholder interviews to surface key pain points and opportunities",
-      "Worked with cross-functional teams to define requirements, prioritize features, and drive roadmap decisions aligned to business goals",
-      "Applied structured competitive analysis and market research to inform positioning and go-to-market strategy",
+      "Ran primary discovery with the fund's partners and module leads",
+      "Authored a research-backed, handoff-ready PRD suite for 3 modules (Deal Flow, Portfolio Management, Investor Relations) with PlantUML ER diagrams and task checklists mapping the six-stage deal pipeline",
+      "Ran a build-vs-buy benchmark of Affinity, Edda and Fundwave, documented FIRC/FEMA and LP-consent compliance workflows, and presented a blueprint for the build, which the fund partners approved",
     ],
   },
   {
@@ -36,6 +36,19 @@ export const experience: ExperienceItem[] = [
       "Interviewed the core engineering team to surface assumptions, pain points, and unvalidated user needs, then synthesized them into actionable insights",
       "Uncovered an untapped segment (FMCG, logistics, consumer-tech brands), opening a new use case around real-time regional news-sentiment monitoring",
       "Mapped how the existing pipeline could power brand-perception monitoring, crisis detection, and location-specific PR intelligence with zero architectural changes",
+    ],
+  },
+  {
+    period: "2023",
+    role: "Product Intern",
+    company: "Siemens",
+    dates: "Jan 2023 – Mar 2023",
+    location: "Pune, Maharashtra",
+    description:
+      "A hands-on physical-product program in systems engineering, control engineering and instrumentation design.",
+    highlights: [
+      "Partnered with project managers to plan and track the product's engineering delivery: milestones, dependencies and requirements-to-spec traceability across control and instrumentation design",
+      "Mapped schedule risks so they surfaced early",
     ],
   },
   {

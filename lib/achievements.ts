@@ -10,6 +10,20 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
+    title: "The Ken Case Competition — Top 2.5%",
+    org: "The Ken",
+    date: "2026",
+    blurb:
+      "Top 2.5% of 6,500+ teams with Vantari, a consent-first AI health agent automating chronic-medicine refills (chemist call, Pine Labs payment, Delhivery delivery, Telugu voice alerts), scoped from a 10-family user survey and governed by 23 guardrail rules.",
+  },
+  {
+    title: "Flipkart Gridlock 2.0 — Semi-finalist",
+    org: "Flipkart × Bengaluru Traffic Police",
+    date: "2026",
+    blurb:
+      "Semi-finalist in Flipkart's AI/ML hackathon with Bengaluru Traffic Police, building models to classify congestion and detect violations on real city traffic data.",
+  },
+  {
     title: "Startup Aid 2026 — 2nd Overall",
     org: "E-Cell, IIIT Hyderabad",
     date: "40-day sprint · 2026",

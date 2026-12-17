@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { Github, ExternalLink, ArrowRight } from "lucide-react";
 import { projects } from "@/lib/projects";
@@ -88,13 +89,13 @@ export default function Projects() {
                     <ExternalLink className="w-3.5 h-3.5" /> Demo
                   </a>
                 )}
-                <a
+                <Link
                   href={`/projects/${p.slug}`}
                   className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-[var(--foreground)] transition-all group-hover:gap-2"
                 >
                   Details
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                </a>
+                </Link>
               </div>
             </div>
           </motion.li>

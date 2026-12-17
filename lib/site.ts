@@ -7,7 +7,7 @@ export const site = {
     "M.Tech Product Design & Management student at IIIT Hyderabad. I write full-stack code and think in products — I like figuring out what to build, then building it end to end.",
   location: "Hyderabad, India",
   email: "dhawalpawanarkar123@gmail.com",
-  resume: "/resume.pdf",
+  resume: "https://drive.google.com/file/d/1LJ_sGqAAz52QTygPAHOvFxSNWlFANIKT/view?usp=sharing",
   socials: {
     github: "https://github.com/Drool3008",
     linkedin: "https://www.linkedin.com/in/dhawal-pawanarkar-348003177/",
